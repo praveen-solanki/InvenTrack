@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: inventory-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port \$PORT --workers 2
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventory-db
+          property: connectionString
+      - key: BACKEND_CORS_ORIGINS
+        value: '["https://your-app.vercel.app"]'
+      - key: PROJECT_NAME
+        value: "Inventory Management System"
+      - key: VERSION
+        value: "1.0.0"
+
+databases:
+  - name: inventory-db
+    databaseName: inventory_db
+    user: admin
